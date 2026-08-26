@@ -94,9 +94,10 @@ export default function Portfolio() {
           <a onClick={closeMenu} href="#approach">Approach</a>
           <a onClick={closeMenu} href="#notes">Notes</a>
           <a onClick={closeMenu} href="#contact">Contact</a>
+          <a onClick={closeMenu} href="/pratyush_pragyey.pdf" target="_blank" rel="noopener noreferrer" className="mobile-resume-nav"><FileText size={15} /> Résumé</a>
         </nav>
         <div className="portfolio-nav-cta">
-          <a href="/pratyush_pragyey.pdf" className="resume-link"><FileText size={15} /> Résumé</a>
+          <a href="/pratyush_pragyey.pdf" target="_blank" rel="noopener noreferrer" className="resume-link"><FileText size={15} /> Resume</a>
           <a href="#contact" className="nav-contact">Say hello <ArrowUpRight size={15} /></a>
           <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
