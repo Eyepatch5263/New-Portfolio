@@ -94,7 +94,7 @@ export default function Portfolio() {
           <a onClick={closeMenu} href="#approach">Approach</a>
           <a onClick={closeMenu} href="#notes">Notes</a>
           <a onClick={closeMenu} href="#contact">Contact</a>
-          <a onClick={closeMenu} href="/pratyush_pragyey.pdf" target="_blank" rel="noopener noreferrer" className="mobile-resume-nav"><FileText size={15} /> Résumé</a>
+          <a onClick={closeMenu} href="/pratyush_pragyey.pdf" target="_blank" rel="noopener noreferrer" className="mobile-resume-nav"><FileText size={15} /> Resume</a>
         </nav>
         <div className="portfolio-nav-cta">
           <a href="/pratyush_pragyey.pdf" target="_blank" rel="noopener noreferrer" className="resume-link"><FileText size={15} /> Resume</a>
