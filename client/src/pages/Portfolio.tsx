@@ -118,7 +118,7 @@ export default function Portfolio() {
             <p className="portfolio-lede">I’m Pratyush—a software engineer building scalable products with an eye for the human moments inside technical systems.</p>
             <div className="hero-actions">
               <a href="#work" className="primary-action">Explore selected work <ArrowDownRight size={18} /></a>
-              <VideoPlayButton src="/videos/portfolio-intro.mp4" title="Portfolio introduction" variant="hero" label="Watch intro" />
+              <VideoPlayButton src="/videos/portfolio-intro.mp4" title="Portfolio introduction" variant="hero" />
               <a href="mailto:pratyushpragyey@gmail.com" className="text-action">Start a conversation <MoveUpRight size={16} /></a>
             </div>
             <div className="hero-numbers">
