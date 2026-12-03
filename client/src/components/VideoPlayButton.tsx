@@ -8,6 +8,13 @@ import {
 } from "@/components/ui/dialog";
 import "../video-lightbox.css";
 
+const MOBILE_VIDEO_SOURCES: Record<string, string> = {
+  "/videos/portfolio-intro.mp4": "/videos/mobile/portfolio-intro.mp4",
+  "/videos/explain-bytes.mp4": "/videos/mobile/explain-bytes.mp4",
+  "/videos/anima.mp4": "/videos/mobile/anima.mp4",
+  "/videos/blog.mp4": "/videos/mobile/blog.mp4",
+};
+
 type VideoPlayButtonProps = {
   src: string;
   title: string;
@@ -24,13 +31,25 @@ export function VideoPlayButton({
   className = "",
 }: VideoPlayButtonProps) {
   const [open, setOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const mobileSrc = MOBILE_VIDEO_SOURCES[src];
+  const selectedSrc = isMobileViewport && mobileSrc ? mobileSrc : src;
+  const isPortraitVideo = Boolean(mobileSrc && isMobileViewport);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 600px)");
+    const updateViewport = () => setIsMobileViewport(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
     const video = videoRef.current;
     if (video) void video.play().catch(() => undefined);
-  }, [open, src]);
+  }, [open, selectedSrc]);
 
   return (
     <>
@@ -58,11 +77,11 @@ export function VideoPlayButton({
               <X size={19} aria-hidden="true" />
             </DialogClose>
           </div>
-          <div className="portfolio-video-dialog-stage">
+          <div className={`portfolio-video-dialog-stage${isPortraitVideo ? " portfolio-video-dialog-stage--portrait" : ""}`}>
             <video
               ref={videoRef}
-              key={src}
-              src={src}
+              key={selectedSrc}
+              src={selectedSrc}
               controls
               autoPlay
               playsInline
