@@ -13,13 +13,15 @@ import {
   FileText,
   Quote,
 } from "lucide-react";
+import { VideoPlayButton } from "@/components/VideoPlayButton";
 
 const projects = [
   {
     number: "01",
     title: "Explain Bytes",
     type: "Developer education · knowledge design",
-    image: "/explain-bytes-visual_cbd9ba9e.png",
+    image: "/project-thumbnails/explain-bytes.webp",
+    video: "/videos/explain-bytes.mp4",
     summary:
       "A clearer way for engineers to decode complex systems: focused explanations built for durable understanding rather than skimming.",
     impact: "Turns intimidating concepts into usable mental models.",
@@ -32,6 +34,7 @@ const projects = [
     title: "Collaborative Editor",
     type: "Real-time systems · interaction infrastructure",
     image: "/collaborative-editor-visual_1dfa4fe6.png",
+    video: undefined,
     summary:
       "A conflict-free writing space designed around CRDTs and Yjs—where concurrent edits remain legible, fluid, and eventually consistent.",
     impact: "Makes shared documents feel present, even under network lag.",
@@ -43,7 +46,8 @@ const projects = [
     number: "03",
     title: "Anima",
     type: "Discovery product · recommendation logic",
-    image: "/anima-visual_c498cfc9.png",
+    image: "/project-thumbnails/anima.webp",
+    video: "/videos/anima.mp4",
     summary:
       "An intent-led discovery experience that helps people find anime through mood, themes, and character energy—not just keyword filters.",
     impact: "Reframes search around how people actually choose what to watch.",
@@ -114,6 +118,7 @@ export default function Portfolio() {
             <p className="portfolio-lede">I’m Pratyush—a software engineer building scalable products with an eye for the human moments inside technical systems.</p>
             <div className="hero-actions">
               <a href="#work" className="primary-action">Explore selected work <ArrowDownRight size={18} /></a>
+              <VideoPlayButton src="/videos/portfolio-intro.mp4" title="Portfolio introduction" variant="hero" label="Watch intro" />
               <a href="mailto:pratyushpragyey@gmail.com" className="text-action">Start a conversation <MoveUpRight size={16} /></a>
             </div>
             <div className="hero-numbers">
@@ -144,10 +149,13 @@ export default function Portfolio() {
           <div className="project-list">
             {projects.map((project) => (
               <article className={`project-entry project-${project.tone}`} key={project.number}>
-                <a href={project.url} target="_blank" rel="noreferrer" className="project-visual" aria-label={`Open ${project.title}`}>
-                  <img src={project.image} alt={`Abstract visual for ${project.title}`} />
-                  <span className="project-open"><ArrowUpRight size={19} /></span>
-                </a>
+                <div className="project-visual-frame">
+                  <a href={project.url} target="_blank" rel="noreferrer" className={`project-visual${project.video ? " project-visual--screenshot" : ""}`} aria-label={`Open ${project.title}`}>
+                    <img src={project.image} alt={`${project.title} website preview`} loading="lazy" />
+                    <span className="project-open"><ArrowUpRight size={19} /></span>
+                  </a>
+                  {project.video && <VideoPlayButton src={project.video} title={`${project.title} project`} />}
+                </div>
                 <div className="project-copy">
                   <div className="project-index"><span>{project.number}</span><span>{project.type}</span></div>
                   <h3>{project.title}</h3>

@@ -1,0 +1,208 @@
+.video-play-button {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.video-play-button:focus-visible {
+  outline: 2px solid var(--cobalt, #2f5beb);
+  outline-offset: 4px;
+}
+.video-play-button-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.video-play-button--hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 0;
+  background: transparent;
+  color: var(--ink, #131720);
+  font: 500 12px 'IBM Plex Mono', monospace;
+  transition: color .18s ease;
+}
+.video-play-button--hero .video-play-button-icon {
+  width: 32px;
+  height: 32px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: color .18s, background .18s, transform .18s;
+}
+.video-play-button--hero:hover { color: var(--cobalt, #2f5beb); }
+.video-play-button--hero:hover .video-play-button-icon {
+  color: white;
+  background: var(--cobalt, #2f5beb);
+  transform: scale(1.05);
+}
+.video-play-button--thumbnail {
+  position: absolute;
+  z-index: 4;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid rgba(19, 23, 32, .82);
+  border-radius: 999px;
+  background: rgba(252, 250, 245, .96);
+  color: #131720;
+  box-shadow: 2px 2px 0 rgba(19, 23, 32, .2);
+  transition: transform .18s ease, color .18s ease, background .18s ease;
+}
+.video-play-button--thumbnail .video-play-button-icon { width: 20px; height: 20px; }
+.video-play-button--thumbnail:hover {
+  transform: translateY(-2px);
+  background: #131720;
+  color: #fcfaf5;
+}
+.video-play-button--briefing {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(19, 23, 32, .82);
+  background: rgba(252, 250, 245, .96);
+  color: #131720;
+  font: 600 10px 'IBM Plex Mono', monospace;
+  letter-spacing: .04em;
+  transition: transform .18s, color .18s, background .18s;
+}
+.video-play-button--briefing:hover { transform: translateY(-2px); background: #131720; color: #fcfaf5; }
+
+[data-slot="dialog-overlay"] {
+  background: rgba(7, 8, 10, .96) !important;
+  backdrop-filter: blur(5px);
+}
+.portfolio-video-dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 51 !important;
+  display: flex !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) !important;
+  transform: none !important;
+  translate: none !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #08090b !important;
+  color: #f5f0e7 !important;
+  box-shadow: none !important;
+}
+.portfolio-video-dialog-bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 38px;
+  margin-bottom: 10px;
+}
+.portfolio-video-dialog-bar [data-slot="dialog-title"] {
+  overflow: hidden;
+  color: #f5f0e7;
+  font: 500 10px/1.4 'IBM Plex Mono', monospace;
+  letter-spacing: .12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.portfolio-video-dialog-close {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(245, 240, 231, .35);
+  border-radius: 50%;
+  background: transparent;
+  color: #f5f0e7;
+  cursor: pointer;
+  transition: color .18s, background .18s, border-color .18s;
+}
+.portfolio-video-dialog-close:hover { border-color: #f5f0e7; background: #f5f0e7; color: #08090b; }
+.portfolio-video-dialog-close:focus-visible { outline: 2px solid #9eaff1; outline-offset: 3px; }
+.portfolio-video-dialog-stage {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
+  place-items: center;
+  overflow: hidden;
+}
+.portfolio-video-dialog-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000;
+  object-fit: contain;
+}
+
+.portfolio .project-visual-frame {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  border-right: 1px solid var(--ink);
+  background: var(--cobalt-pale);
+}
+.portfolio .project-visual-frame .project-visual {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border: 0;
+}
+.portfolio .project-visual--screenshot img { mix-blend-mode: normal; }
+.portfolio .project-visual-frame:has(.video-play-button) .project-visual::after {
+  background: linear-gradient(180deg, transparent 60%, rgba(19, 23, 32, .18));
+}
+.field-project-card-media {
+  position: relative;
+  margin: 0 22px;
+}
+.field-project-card-media .field-project-card-art { margin: 0; }
+.field-project-card-art--screenshot > img { mix-blend-mode: normal; }
+.briefing-visual-frame { position: relative; width: 100%; }
+.briefing-visual-frame > img { display: block; width: 100%; max-height: 550px; object-fit: cover; }
+.briefing-visual-frame .video-play-button--briefing { right: clamp(16px, 3vw, 38px); bottom: clamp(16px, 3vw, 38px); }
+
+@media (max-width: 850px) {
+  .portfolio .project-visual-frame { min-height: 300px; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .portfolio .project-visual-frame .project-visual { min-height: 0; border-bottom: 0; }
+  .video-play-button--thumbnail { left: 13px; bottom: 13px; min-width: 44px; min-height: 44px; }
+  .field-project-card-media { margin: 0 18px; }
+  .portfolio-video-dialog { padding-left: max(12px, env(safe-area-inset-left)) !important; padding-right: max(12px, env(safe-area-inset-right)) !important; }
+  .portfolio-video-dialog-bar { min-height: 36px; }
+  .portfolio-video-dialog-stage video { width: 100%; height: auto; max-height: calc(100dvh - 90px); aspect-ratio: 16 / 9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-play-button, .video-play-button * { transition: none !important; }
+}
+
+.field-route .briefing-visual-hero {
+  width: 100%;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+}
