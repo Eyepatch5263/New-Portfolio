@@ -168,7 +168,8 @@
 
 .portfolio .project-visual-frame {
   position: relative;
-  min-height: 390px;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-right: 1px solid var(--ink);
   background: var(--cobalt-pale);
@@ -189,18 +190,19 @@
 }
 .field-project-card-media .field-project-card-art { margin: 0; }
 .field-project-card-art--screenshot > img { mix-blend-mode: normal; }
-.briefing-visual-frame { position: relative; width: 100%; }
-.briefing-visual-frame > img { display: block; width: 100%; max-height: 550px; object-fit: cover; }
+.briefing-visual-frame { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+.briefing-visual-frame > img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; }
 .briefing-visual-frame .video-play-button--briefing { right: clamp(16px, 3vw, 38px); bottom: clamp(16px, 3vw, 38px); }
 
 @media (max-width: 850px) {
-  .portfolio .project-visual-frame { min-height: 300px; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .portfolio .project-visual-frame { min-height: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
   .portfolio .project-visual-frame .project-visual { min-height: 0; border-bottom: 0; }
   .video-play-button--thumbnail { left: 13px; bottom: 13px; min-width: 44px; min-height: 44px; }
   .field-project-card-media { margin: 0 18px; }
   .portfolio-video-dialog { padding-left: max(12px, env(safe-area-inset-left)) !important; padding-right: max(12px, env(safe-area-inset-right)) !important; }
   .portfolio-video-dialog-bar { min-height: 36px; }
   .portfolio-video-dialog-stage video { width: 100%; height: auto; max-height: calc(100dvh - 90px); aspect-ratio: 16 / 9; }
+  .portfolio-video-dialog-stage--portrait video { width: auto; height: 100%; aspect-ratio: auto; }
 }
 
 @media (max-width: 600px) {

@@ -13,6 +13,7 @@ const MOBILE_VIDEO_SOURCES: Record<string, string> = {
   "/videos/explain-bytes.mp4": "/videos/mobile/explain-bytes.mp4",
   "/videos/anima.mp4": "/videos/mobile/anima.mp4",
   "/videos/blog.mp4": "/videos/mobile/blog.mp4",
+  "/videos/chat.mp4": "/videos/mobile/chat.mp4",
 };
 
 type VideoPlayButtonProps = {
