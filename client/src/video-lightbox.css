@@ -160,6 +160,8 @@
   display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   max-width: 100%;
   max-height: 100%;
   background: #000;
@@ -201,7 +203,7 @@
   .field-project-card-media { margin: 0 18px; }
   .portfolio-video-dialog { padding-left: max(12px, env(safe-area-inset-left)) !important; padding-right: max(12px, env(safe-area-inset-right)) !important; }
   .portfolio-video-dialog-bar { min-height: 36px; }
-  .portfolio-video-dialog-stage video { width: 100%; height: auto; max-height: calc(100dvh - 90px); aspect-ratio: 16 / 9; }
+  .portfolio-video-dialog-stage video { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 90px); aspect-ratio: 16 / 9; }
   .portfolio-video-dialog-stage--portrait video { width: auto; height: 100%; aspect-ratio: auto; }
 }
 
