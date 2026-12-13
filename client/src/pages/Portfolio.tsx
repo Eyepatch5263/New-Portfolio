@@ -91,7 +91,6 @@ export default function Portfolio() {
       <header className="portfolio-nav">
         <a className="portfolio-wordmark" href="#top" aria-label="Pratyush Pragyey home">
           <img src="/pratyush-mark.webp" alt="" />
-          <span>pratyush.works</span>
         </a>
         <nav className={menuOpen ? "portfolio-links is-open" : "portfolio-links"} aria-label="Portfolio navigation">
           <a onClick={closeMenu} href="#work">Work</a>
