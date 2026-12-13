@@ -90,7 +90,7 @@ export default function Portfolio() {
     <div className="portfolio">
       <header className="portfolio-nav">
         <a className="portfolio-wordmark" href="#top" aria-label="Pratyush Pragyey home">
-          <img src="/pratyush-field-mark_c8809e80.png" alt="" />
+          <img src="/pratyush-mark.webp" alt="" />
           <span>pratyush.works</span>
         </a>
         <nav className={menuOpen ? "portfolio-links is-open" : "portfolio-links"} aria-label="Portfolio navigation">
@@ -129,7 +129,7 @@ export default function Portfolio() {
           </div>
           <aside className="hero-record" aria-label="Portfolio index">
             <div className="record-top"><span>FIELD RECORD</span><span>01—26</span></div>
-            <div className="record-mark"><img src="/pratyush-field-mark_c8809e80.png" alt="" /></div>
+            <div className="record-mark"><img src="/pratyush-mark.webp" alt="" /></div>
             <div className="record-copy"><span>FOCUS</span><b>Product engineering<br />& systems design</b></div>
             <div className="record-line" />
             <div className="record-copy"><span>OPERATING MODE</span><b>Think in constraints.<br />Ship in loops.</b></div>
