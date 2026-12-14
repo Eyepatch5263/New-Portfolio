@@ -15,3 +15,21 @@
 /* Keep every project-media frame the same shape on desktop and mobile. */
 .field-project-card-art { display: block; aspect-ratio: 4 / 3; }
 .briefing-video-placeholder { min-height: 0; aspect-ratio: 4 / 3; }
+
+
+/* Updated project evidence: learning milestones and discovery scale are visible before the long-form brief. */
+.field-project-card-proof{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px!important;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.field-project-card-proof>span{min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.field-project-card-proof b{font:600 15px/1 'Space Grotesk';color:var(--cobalt)}
+.field-project-card-proof i{font:500 7px/1.35 'IBM Plex Mono';font-style:normal;color:var(--slate)}
+.tone-ink .field-project-card-proof b{color:#bd4d36}
+.briefing-capabilities{padding:34px clamp(20px,7vw,108px) 42px;background:var(--ink);color:var(--paper)}
+.briefing-capabilities-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:15px;border-bottom:1px solid #67635c}
+.briefing-capabilities-heading>span{font:600 9px 'IBM Plex Mono';letter-spacing:.11em;color:#aebfff}
+.briefing-capabilities-heading>p{margin:0;font:500 10px 'IBM Plex Mono';color:#bcb8af}
+.briefing-capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid #67635c}
+.briefing-capability-grid article{padding:23px 20px 13px;border-right:1px solid #67635c}
+.briefing-capability-grid article>strong{font:600 clamp(25px,3vw,42px)/1 'Space Grotesk';letter-spacing:-.06em;color:#aebfff}
+.briefing-capability-grid h2{font:600 12px/1.35 'IBM Plex Mono';letter-spacing:0;margin:13px 0 8px;color:var(--paper)}
+.briefing-capability-grid p{max-width:300px;margin:0;color:#bcb8af;font-size:11px;line-height:1.5}
+@media(max-width:850px){.field-project-card-proof{grid-template-columns:1fr}.field-project-card-proof>span{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:9px;padding:8px}.field-project-card-proof b{font-size:14px}.field-project-card-proof i{font-size:8px}.briefing-capabilities{padding:28px 24px 32px}.briefing-capability-grid{grid-template-columns:1fr}.briefing-capability-grid article{display:grid;grid-template-columns:78px 1fr;column-gap:12px;padding:17px 10px;border-bottom:1px solid #67635c}.briefing-capability-grid article>strong{grid-row:span 2}.briefing-capability-grid h2{margin:0 0 5px}.briefing-capability-grid p{max-width:none}.briefing-capabilities-heading{align-items:flex-start;flex-direction:column;gap:7px}}

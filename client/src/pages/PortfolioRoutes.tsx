@@ -9,14 +9,63 @@ import { ArticleReadingStatus } from "@/components/ArticleReadingStatus";
 import { ProjectCard } from "@/components/ProjectCard";
 import { VideoPlayButton } from "@/components/VideoPlayButton";
 
+export type ProjectHighlight = { metric: string; label: string; description: string };
 export type ProjectRecord = {
-  slug: string; title: string; type: string; tagline: string; problem: string; impact: string; technologies: string[]; demo?: string; github?: string; visual?: string; video?: string; tone: string; detail: { decision: string; system: string; constraint: string; next: string; };
+  slug: string; title: string; type: string; tagline: string; problem: string; impact: string; technologies: string[]; demo?: string; github?: string; visual?: string; video?: string; tone: string; highlights?: ProjectHighlight[]; detail: { decision: string; system: string; constraint: string; next: string; };
 };
 
 export const projectRecords: ProjectRecord[] = [
-  { slug: "explain-bytes", title: "Explain Bytes", type: "Developer education · knowledge design", tagline: "Learn systems, fundamentals, and deep engineering concepts explained simply.", problem: "Developers frequently lose momentum to search fatigue when technical knowledge is scattered across docs, articles, and AI interfaces.", impact: "A single learning surface designed to make dense concepts easier to revisit and use.", technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis", "MDX"], github: "https://github.com/Eyepatch5263/dev-docs", demo: "https://docs.pratyushworks.tech", visual: "/project-thumbnails/explain-bytes.webp", video: "/videos/explain-bytes.mp4", tone: "blue", detail: { decision: "Bring explanations, flashcards, and content delivery into one navigable learning surface rather than asking people to manage multiple tabs and sources.", system: "Content is organized as MDX and paired with server-side delivery, caching, search, and supporting product flows.", constraint: "Fast retrieval and a simple learning rhythm were favored over a complex CMS workflow.", next: "Extend the contribution workflow so the community can improve explanations together." } },
+  {
+    slug: "explain-bytes",
+    title: "Explain Bytes",
+    type: "Engineering education · interactive knowledge platform",
+    tagline: "A hands-on learning platform for engineering concepts—from deep MDX guides to live system simulations.",
+    problem: "Engineering knowledge is split across long articles, reference docs, flashcards, and tools. Learners need a way to move from understanding a concept to testing and remembering it without losing the thread.",
+    impact: "One connected study space for reading, visualizing, searching, reviewing, listening, and contributing to engineering knowledge.",
+    technologies: ["React 19", "TypeScript", "MDX", "tRPC", "Cloudflare D1", "Typesense", "Upstash Redis", "AWS Polly", "Yjs", "Docker", "Google Cloud Run"],
+    github: "https://github.com/Eyepatch5263/explain-bytes-revamp",
+    demo: "https://docs.pratyushworks.tech",
+    visual: "/project-thumbnails/explain-bytes.webp",
+    video: "/videos/explain-bytes.mp4",
+    tone: "blue",
+    highlights: [
+      { metric: "25", label: "System design chapters", description: "An MDX learning path with diagrams, math, code, and reading progress." },
+      { metric: "03", label: "Interactive simulations", description: "Hands-on sandboxes for DNS, databases, and load balancing." },
+      { metric: "04", label: "Flashcard decks", description: "Active recall across system design, operating systems, networking, and DBMS." },
+    ],
+    detail: {
+      decision: "Join reference material with practice instead of treating documentation as a passive reading destination. Chapters lead into interactive sandboxes, recall decks, a searchable glossary, and audio; the collaborative studio gives contributors a route from draft to review.",
+      system: "A build-time MDX pipeline splits 25 chapters into lazy React chunks and extracts reading metadata. DNS, database, and load-balancing simulations add hands-on practice. Typesense search uses Upstash Redis caching and hot-query tracking; AWS Polly audio is cached in S3. The Yjs and Hocuspocus studio synchronizes Monaco and TipTap editors over WebSockets, while approved manuscripts publish through the admin workflow. Production is packaged in a Docker container and deployed to Google Cloud Run rather than Vercel.",
+      constraint: "The feature set spans content, search, collaboration, audio, and several external services. Keeping each path useful when optional integrations are unavailable—and keeping the reading surface fast while adding rich interactions—shapes the system boundaries.",
+      next: "Grow the chapter and glossary coverage, then use the collaborative review and publishing path to make community-authored material a stronger part of the learning loop.",
+    },
+  },
   { slug: "collaborative-editor", title: "Collaborative Editor", type: "Real-time systems · interaction infrastructure", tagline: "Collaborate on documents in real time with others.", problem: "Concurrent document editing is vulnerable to lag, race conditions, and merge conflicts when each change is treated as a conventional database write.", impact: "A fluid shared editing experience built around conflict-free state rather than document locking.", technologies: ["React", "TypeScript", "Next.js", "Yjs", "Tiptap", "Supabase", "WebSockets"], github: "https://github.com/Eyepatch5263/dev-docs", demo: "https://docs.pratyushworks.tech", visual: "/collaborative-editor-visual_1dfa4fe6.png", tone: "orange", detail: { decision: "Use Yjs and Tiptap to make shared state a first-class interaction primitive, then connect approved content to an MDX publishing path.", system: "Binary CRDT updates flow through WebSockets with presence awareness; persisted drafts can mature into reviewed content.", constraint: "The architecture accepts additional implementation complexity to avoid locking collaborators out of the same document.", next: "Explore offline persistence and collaborative visual diagramming." } },
-  { slug: "anima", title: "Anima", type: "Discovery product · semantic search", tagline: "Find your next obsession through emotional arcs, themes, and character energy.", problem: "People often remember a story’s atmosphere, relationship dynamic, or emotional arc—not the exact title or genre needed by standard search.", impact: "Intent-led discovery that makes nuanced prompts a useful starting point for anime exploration.", technologies: ["Next.js", "Express", "GraphQL", "Qdrant", "RAG", "Docker", "PostgreSQL"], github: "https://github.com/Eyepatch5263/anima", demo: "https://anima.pratyushworks.tech", visual: "/project-thumbnails/anima.webp", video: "/videos/anima.mp4", tone: "ink", detail: { decision: "Treat emotional and narrative intent as the query language rather than relying on conventional genre and keyword filters.", system: "The product combines current metadata from AniList with vector-based retrieval, re-ranking, and story-oriented feature dimensions.", constraint: "High-quality semantic retrieval carries a real infrastructure cost and can introduce long compute paths on small instances.", next: "Build narrative search and a conversational recommender that can reason across story arcs." } },
+  {
+    slug: "anima",
+    title: "Anima",
+    type: "Anime & manga discovery · semantic AI",
+    tagline: "Explore every anime in a filterable vector space—or find close semantic matches from a story prompt.",
+    problem: "People often remember a story’s atmosphere, relationship dynamic, or emotional arc—not the exact title or genre needed by conventional search. Anime and manga discovery also live in separate catalog and reading flows.",
+    impact: "A connected discovery and reading product that turns nuanced prompts into ranked recommendations and makes the underlying story space explorable.",
+    technologies: ["React 19", "TypeScript", "AniList GraphQL", "MangaDex", "WebLLM", "Transformers.js", "Qdrant"],
+    github: "https://github.com/Eyepatch5263/Anima-Revamped",
+    demo: "https://anima.pratyushworks.tech",
+    visual: "/project-thumbnails/anima.webp",
+    video: "/videos/anima.mp4",
+    tone: "ink",
+    highlights: [
+      { metric: "14,321", label: "AI vector-space discovery", description: "All anime are plotted as points; explore the full map, filter by shared genres/tags, and inspect nearby titles." },
+      { metric: "WebLLM", label: "Intent-aware semantic search", description: "Complex story prompts are decomposed into narrative dimensions before recommendation retrieval." },
+      { metric: "WebGPU / WASM", label: "Browser-native AI recommendations", description: "Transformers.js embeddings and reranking use WebGPU when available, with ONNX WASM fallback." },
+    ],
+    detail: {
+      decision: "Anima makes two AI experiences explicit rather than hiding discovery inside one search box: an all-anime vector space for visual exploration and tag-based filtering, and semantic recommendations that match the intent behind a story prompt.",
+      system: "The Discover atlas projects all 14,321 anime vectors from Qdrant into an interactive 2D PCA space. Users can pan and zoom, search titles, genres, or studios, highlight genre clusters, filter around shared tags, and trace nearby semantic neighbors. Separately, the recommendation flow routes simple prompts directly to embeddings and uses WebLLM to decompose complex prompts into eight narrative dimensions. Transformers.js runs embedding and cross-encoder reranking in the browser with WebGPU acceleration or ONNX WASM fallback; Qdrant retrieval, reciprocal-rank fusion, filtering, and recency/popularity signals produce the ranked results.",
+      constraint: "Browser-side language models, embeddings, and reranking can be expensive on memory- or GPU-limited devices. WebGPU is optional, so the product needs a WASM and rule-based fallback; vector retrieval and an atlas at this scale also require deliberate loading and ranking paths.",
+      next: "Extend narrative search into a conversational recommender while preserving clear explanations of how intent, retrieval, and reranking shape the results.",
+    },
+  },
   { slug: "chat", title: "Chat", type: "Realtime communication · privacy-minded product", tagline: "Chat, call, or video call with your friends in real time, with Firebase Cloud Messaging notifications.", problem: "Small groups need low-latency communication without depending on data-heavy platforms or awkward setup flows.", impact: "A focused communication space for instant messaging and calls, with notifications that help users stay informed when they are away.", technologies: ["React", "Node.js", "Redis", "Socket.io", "WebRTC", "Cloudinary", "Firebase Cloud Messaging (FCM)"], github: "https://github.com/Eyepatch5263/chat_app_redis", demo: "https://chat.pratyushworks.tech", visual: "/project-thumbnails/chat.png", video: "/videos/chat.mp4", tone: "violet", detail: { decision: "Use event-driven real-time infrastructure for messaging and peer-to-peer calling instead of approximating presence with polling, and add push notifications for timely updates.", system: "Socket.io coordinates live events while Redis supports fast message and presence flows; WebRTC provides the calling layer, and Firebase Cloud Messaging (FCM) delivers notifications.", constraint: "P2P calling reduces server load but needs thoughtful fallback paths in restricted network conditions; push notifications also depend on device and browser delivery settings.", next: "Build on the notification service with clear delivery preferences and continue improving the calling experience." } },
   { slug: "blog", title: "Blog", type: "Writing · engineering notes", tagline: "A home for technical writing, engineering notes, and ideas.", problem: "Useful technical lessons and ideas deserve a clear, dedicated place to be shared and revisited.", impact: "A personal blog that makes the author's writing easy to discover and read.", technologies: [], demo: "https://blog.pratyushworks.tech", visual: "/project-thumbnails/blog.webp", video: "/videos/blog.mp4", tone: "coral", detail: { decision: "Give long-form writing its own home alongside the portfolio's project work.", system: "The site brings the author's blog and published writing together in one place.", constraint: "Keep the reading experience focused so the writing remains at the center.", next: "Continue publishing technical notes and ideas." } },
   { slug: "collage-generator", title: "Collage Generator", type: "Creative utility · image composition", tagline: "Generate collages from images for social media posts.", problem: "Making a polished image collage often requires slow manual positioning or complex design software for a simple social task.", impact: "A direct creative tool that turns a small image set into share-ready visual compositions.", technologies: ["React", "Next.js", "TypeScript", "Zustand", "Tailwind CSS"], github: "https://github.com/Eyepatch5263/collage-generator", demo: "https://collage.pratyushworks.tech", tone: "green", detail: { decision: "Build a narrow creative utility around a frequent social workflow rather than reproduce a general-purpose design suite.", system: "A responsive client-side composition flow manages selection, layout state, and export-oriented visual decisions.", constraint: "The work stays focused on speed and approachable creation instead of an exhaustive layer-editing feature set.", next: "Add template systems and accessible controls for more intentional layout variation." } },
@@ -93,6 +142,20 @@ export function ProjectBriefing({ slug }: { slug: string }) {
             )}
           </div>
         </div>
+      )}
+      {project.highlights && (
+        <section className="briefing-capabilities" aria-label={`${project.title} product capabilities`}>
+          <div className="briefing-capabilities-heading"><span>CAPABILITY MAP / 03</span><p>Product signals from the current build.</p></div>
+          <div className="briefing-capability-grid">
+            {project.highlights.map((highlight) => (
+              <article key={highlight.label}>
+                <strong>{highlight.metric}</strong>
+                <h2>{highlight.label}</h2>
+                <p>{highlight.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
       <section className="briefing-body">
         <aside>

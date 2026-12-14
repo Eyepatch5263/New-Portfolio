@@ -44,6 +44,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <small>{project.type}</small>
         <h2>{project.title}</h2>
         <p>{project.tagline}</p>
+        {project.highlights && (
+          <div className="field-project-card-proof">
+            {project.highlights.map((highlight) => (
+              <span key={highlight.label}><b>{highlight.metric}</b><i>{highlight.label}</i></span>
+            ))}
+          </div>
+        )}
         <div>{project.technologies.slice(0, 4).map((technology) => <i key={technology}>{technology}</i>)}</div>
       </Link>
     </article>

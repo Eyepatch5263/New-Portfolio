@@ -19,13 +19,20 @@ const projects = [
   {
     number: "01",
     title: "Explain Bytes",
-    type: "Developer education · knowledge design",
+    type: "Engineering education · interactive learning",
     image: "/project-thumbnails/explain-bytes.webp",
     video: "/videos/explain-bytes.mp4",
     summary:
-      "A clearer way for engineers to decode complex systems: focused explanations built for durable understanding rather than skimming.",
-    impact: "Turns intimidating concepts into usable mental models.",
-    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
+      "A complete engineering study space: long-form MDX chapters connect to live simulations, flashcards, searchable terms, audio, and collaborative publishing—containerized with Docker and deployed on Google Cloud Run.",
+    impact: "Moves learning from reading to practicing, recalling, and contributing—all in one product.",
+    stack: ["React 19", "MDX", "Typesense", "Yjs", "Docker", "Google Cloud Run"],
+    visualLabel: "THE LEARNING LOOP",
+    visualNote: "READ / SIMULATE / RECALL / CONTRIBUTE",
+    capabilities: [
+      { metric: "25", label: "SYSTEM DESIGN CHAPTERS" },
+      { metric: "03", label: "INTERACTIVE SIMULATIONS" },
+      { metric: "04", label: "ACTIVE-RECALL DECKS" },
+    ],
     url: "/projects/explain-bytes",
     tone: "blue",
   },
@@ -39,19 +46,29 @@ const projects = [
       "A conflict-free writing space designed around CRDTs and Yjs—where concurrent edits remain legible, fluid, and eventually consistent.",
     impact: "Makes shared documents feel present, even under network lag.",
     stack: ["React", "TypeScript", "Next.js", "Yjs"],
+    visualLabel: "SHARED MDX",
+    visualNote: "PRESENCE / REVIEW / PUBLISH",
+    capabilities: [],
     url: "/projects/collaborative-editor",
     tone: "orange",
   },
   {
     number: "03",
     title: "Anima",
-    type: "Discovery product · recommendation logic",
+    type: "Anime & manga · narrative discovery",
     image: "/project-thumbnails/anima.webp",
     video: "/videos/anima.mp4",
     summary:
-      "An intent-led discovery experience that helps people find anime through mood, themes, and character energy—not just keyword filters.",
-    impact: "Reframes search around how people actually choose what to watch.",
-    stack: ["Next.js", "Express", "TypeScript", "GraphQL"],
+      "Two distinct AI experiences: explore every anime as a point in a filterable vector space, or search by story intent with browser-native semantic recommendations.",
+    impact: "Connects tag-led visual exploration with semantic similarity powered by WebLLM, WebGPU, and a WASM fallback.",
+    stack: ["React 19", "AniList", "MangaDex", "WebLLM", "Transformers.js", "Qdrant"],
+    visualLabel: "NARRATIVE DISCOVERY",
+    visualNote: "VECTOR-SPACE DISCOVERY / SEMANTIC AI",
+    capabilities: [
+      { metric: "14,321", label: "ANIME VECTOR POINTS" },
+      { metric: "AI MAP", label: "FILTER BY SHARED TAGS" },
+      { metric: "WEBGPU / WASM", label: "WEB LLM SEMANTIC SEARCH" },
+    ],
     url: "/projects/anima",
     tone: "ink",
   },
@@ -149,8 +166,9 @@ export default function Portfolio() {
             {projects.map((project) => (
               <article className={`project-entry project-${project.tone}`} key={project.number}>
                 <div className="project-visual-frame">
-                  <a href={project.url} target="_blank" rel="noreferrer" className={`project-visual${project.video ? " project-visual--screenshot" : ""}`} aria-label={`Open ${project.title}`}>
+                  <a href={project.url} className={`project-visual${project.video ? " project-visual--screenshot" : ""}`} aria-label={`Open ${project.title}`}>
                     <img src={project.image} alt={`${project.title} website preview`} loading="lazy" />
+                    <span className="project-visual-note"><b>{project.visualLabel}</b><small>{project.visualNote}</small></span>
                     <span className="project-open"><ArrowUpRight size={19} /></span>
                   </a>
                   {project.video && <VideoPlayButton src={project.video} title={`${project.title} project`} />}
@@ -160,7 +178,8 @@ export default function Portfolio() {
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
                   <div className="project-proof"><strong>Impact</strong><span>{project.impact}</span></div>
-                  <div className="project-bottom"><div className="project-stack">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div><a href={project.url} target="_blank" rel="noreferrer">Read case study <ArrowUpRight size={15} /></a></div>
+                  {project.capabilities.length > 0 && <div className="project-capability-strip" aria-label={`${project.title} product signals`}>{project.capabilities.map((item) => <div key={item.label}><strong>{item.metric}</strong><span>{item.label}</span></div>)}</div>}
+                  <div className="project-bottom"><div className="project-stack">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div><a href={project.url}>Read case study <ArrowUpRight size={15} /></a></div>
                 </div>
               </article>
             ))}
