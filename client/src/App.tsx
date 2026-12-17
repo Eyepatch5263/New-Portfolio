@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { RouteSeo } from "./components/RouteSeo";
 import Portfolio from "./pages/Portfolio";
 import { ArticlePage, ProjectBriefing, ProjectsArchive, RouteMissing, WritingLibrary } from "./pages/PortfolioRoutes";
 
@@ -36,6 +37,7 @@ function App() {
         // switchable
       >
         <TooltipProvider>
+          <RouteSeo />
           <Toaster />
           <Router />
         </TooltipProvider>
